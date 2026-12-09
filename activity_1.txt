@@ -1,0 +1,53 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class GuessingGame {
+
+    static String[] messages = {
+        "Too low!",
+        "Too high!",
+        "Correct! You win!"
+    };
+
+    public static void checkGuess(int guess, int number) {
+
+        if (guess < number) {
+            System.out.println(messages[0]);
+        } else if (guess > number) {
+            System.out.println(messages[1]);
+        } else {
+            System.out.println(messages[2]);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+        Random random = new Random();
+
+        int number = random.nextInt(10) + 1;
+        int guess = 0;
+
+        System.out.println("=== GUESS THE NUMBER ===");
+        System.out.println("Guess a number from 1 to 10");
+
+        while (guess != number) {
+
+            System.out.print("Enter your guess (0 to exit): ");
+            guess = input.nextInt();
+
+            if (guess == 0) {
+                System.out.println("Exiting game...");
+                System.exit(0);
+            }
+
+            checkGuess(guess, number);
+
+            for (int i = 1; i <= 1; i++) {
+                System.out.println("Attempt finished!");
+            }
+        }
+
+        System.out.println("Thanks for playing!");
+    }
+}
